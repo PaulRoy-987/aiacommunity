@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLEU Data &amp; AI Community Plan</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231F2A44%27/%3E%3Crect x=%275%27 y=%2716%27 width=%276%27 height=%2711%27 fill=%27%230f8b8d%27/%3E%3Crect x=%2713%27 y=%2710%27 width=%276%27 height=%2717%27 fill=%27%230f8b8d%27/%3E%3Crect x=%2721%27 y=%276%27 width=%276%27 height=%2721%27 fill=%27%230f8b8d%27/%3E%3C/svg%3E">
+<meta name="claude:search" content="Interactive tracker for a Data and AI practice community programme. Tabs for overview dashboard, 8 communities, 64 technology chapters with leads, a month-by-month roadmap, action items, KPIs, accounts and review suggestions. Editable in the browser; resembles a community-of-practice planning workbook turned into a dashboard.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2333;--mute:#5a6577;--line:#e1e5eb;--head:#1F2A44;--teal:#0f8b8d;--amber:#d99a00;--red:#d64545;--green:#2e9e6b;--grey:#9aa3b2;--field:#fffbe8;--soft:#eef1f5;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141d;--card:#171e2b;--ink:#e8ecf3;--mute:#9aa6b8;--line:#2a3447;--teal:#2fb5b7;--amber:#f0b429;--red:#ef6b6b;--green:#47c08a;--grey:#6b7790;--field:#26261a;--soft:#1f2838}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{margin:0;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--head);color:#fff;padding:18px 24px 14px}
+.top .row{max-width:1320px;margin:0 auto;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.top h1{font-size:22px;font-weight:700}
+.top p{margin:4px 0 0;opacity:.8;font-size:13px}
+#savestate{font-size:12px;opacity:.85;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:99px}
+nav{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+nav .navin{max-width:1320px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:0 16px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;cursor:pointer;color:var(--mute);font-weight:600;white-space:nowrap}
+nav button:hover{color:var(--ink)}
+nav button[aria-current="page"]{color:var(--teal);border-bottom-color:var(--teal)}
+nav button:focus-visible,.btn:focus-visible,.in:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+main{max-width:1320px;margin:0 auto;padding:20px 16px 60px}
+.panel[hidden]{display:none}
+.lead{color:var(--mute);margin:0 0 16px;max-width:860px}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--teal);color:var(--teal)}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.pri:hover{color:#fff;filter:brightness(1.08)}
+.btn.sm{padding:3px 8px;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--mute);margin-left:6px;vertical-align:1px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.b-staffed,.b-completed,.b-done{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}
+.b-partial,.b-in-progress,.b-due-soon,.b-medium{background:color-mix(in srgb,var(--amber) 20%,transparent);color:var(--amber)}
+.b-open,.b-not-started,.b-low{background:var(--soft);color:var(--mute)}
+.b-at-risk,.b-overdue,.b-blocked,.b-high{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}
+.b-on-hold{background:var(--soft);color:var(--grey)}
+.sub{font-size:12px;color:var(--mute)}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--soft)}
+.bar i{display:block;height:100%}
+.s-staffed,.s-completed{background:var(--green)}.s-partial,.s-in-progress{background:var(--amber)}.s-open,.s-not-started{background:var(--teal);opacity:.55}.s-at-risk{background:var(--red)}.s-on-hold{background:var(--grey)}
+</style>
+<header class="top"><div class="row"><div><h1>MLEU Data &amp; AI Community Plan</h1><p id="subtitle"></p></div><span id="savestate">Loading…</span></div></header>
+<nav aria-label="Sections"><div class="navin" id="tabs"></div></nav>
+<main>
+
+<section class="panel" id="p-overview" hidden>
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tl{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.tv{font-size:30px;font-weight:750;margin-top:2px}
+.ts{font-size:12px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px}
+.card h3{font-size:15px;margin-bottom:12px}
+.hrow{display:grid;grid-template-columns:minmax(120px,38%) 1fr 56px;gap:10px;align-items:center;margin:9px 0;font-size:13px}
+.hrow .n{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:150px}
+.cols div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mute)}
+.cols b{display:block;width:100%;background:var(--teal);border-radius:4px 4px 0 0;min-height:2px}
+.cols span{margin-top:4px}
+.cols em{font-style:normal;font-weight:700;color:var(--ink);margin-bottom:2px}
+.next{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.next:first-of-type{border-top:0}
+</style>
+</section>
+
+<section class="panel" id="p-communities" hidden>
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:16px}
+.ccard h3{font-size:16px;display:flex;gap:10px;align-items:center}
+.cnum{background:var(--head);color:#fff;border-radius:8px;width:28px;height:28px;display:grid;place-items:center;font-size:13px;flex:none}
+.cmis{color:var(--mute);margin:8px 0 12px}
+.fld{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:2px 10px;font-size:12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--teal)}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.cstats{display:flex;gap:18px;margin:12px 0 8px}
+.cstats b{font-size:20px;display:block}
+.cstats span{font-size:12px;color:var(--mute)}
+</style>
+</section>
+
+<section class="panel" id="p-chapters" hidden>
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools .in,.tools select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.tools .grow{flex:1;min-width:260px}
+.twrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);max-height:72vh}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+th{position:sticky;top:0;z-index:2;background:var(--head);color:#fff;text-align:left;padding:9px 10px;font-weight:650;white-space:nowrap}
+td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+tr:hover td{background:color-mix(in srgb,var(--teal) 5%,transparent)}
+.in{background:var(--field);border:1px solid transparent;border-radius:6px;padding:4px 7px;width:100%;min-width:0}
+.in:hover{border-color:var(--line)}
+.in.sm{width:86px;margin-right:4px}
+.in.num{width:70px}
+td select.in{padding:4px 4px}
+.pair{display:flex;gap:4px}
+.pair .in:first-child{width:80px;flex:none}
+.pair .in:last-child{min-width:140px}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+</style>
+</section>
+
+<section class="panel" id="p-roadmap" hidden>
+<style>
+.gantt th.m{text-align:center;padding:9px 0;min-width:44px}
+.gantt td.m{padding:0;border-left:1px solid var(--line);min-width:44px;height:36px;position:relative}
+.gantt td.m.cur{background:color-mix(in srgb,var(--amber) 12%,transparent)}
+.gantt select.in{width:auto;min-width:64px}
+.gantt td.sel:nth-child(5) select.in{min-width:118px}
+.gantt .bar2{position:absolute;left:0;right:0;top:12px;height:12px}
+.gantt .bar2.first{left:6px;border-radius:99px 0 0 99px}
+.gantt .bar2.last{right:6px;border-radius:0 99px 99px 0}
+.gantt .bar2.first.last{border-radius:99px}
+.grp td{background:var(--soft);font-weight:700;color:var(--ink);position:sticky}
+.act{cursor:pointer;font-weight:600}
+.act:hover{color:var(--teal)}
+.det td{background:var(--soft);font-size:12.5px;color:var(--mute)}
+.gantt td.sel,.gantt td.own{white-space:nowrap}
+</style>
+</section>
+
+<section class="panel" id="p-actions" hidden>
+<style>
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;cursor:pointer;font-weight:600;font-size:13px}
+.pill[aria-pressed="true"]{background:var(--head);color:#fff;border-color:var(--head)}
+td .in[type="date"]{min-width:128px}
+</style>
+</section>
+
+<section class="panel" id="p-kpis" hidden>
+<style>
+.auto{display:inline-block;font-weight:700}
+.autotag{font-size:11px;color:var(--mute);margin-left:6px}
+</style>
+</section>
+
+<section class="panel" id="p-accounts" hidden>
+<style>
+.note{background:color-mix(in srgb,var(--amber) 14%,transparent);border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:13px}
+.nochap{color:var(--amber);font-weight:700}
+</style>
+</section>
+
+<section class="panel" id="p-insights" hidden>
+<style>
+.find{display:grid;grid-template-columns:90px 1fr;gap:6px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.find:first-child{border-top:0}
+.find h4{margin:0 0 4px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.find p{margin:0 0 6px}
+.fix{border-left:3px solid var(--teal);padding-left:10px}
+.stack{display:grid;gap:16px}
+</style>
+</section>
+
+<section class="panel" id="p-guide" hidden>
+<style>
+.gcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px}
+.gtab{display:grid;grid-template-columns:170px 1fr;gap:4px 12px;font-size:13px}
+.gtab dt{font-weight:700}.gtab dd{margin:0 0 8px;color:var(--mute)}
+.gtab button{background:none;border:0;padding:0;color:var(--teal);font-weight:700;cursor:pointer;text-align:left}
+.pocs{display:grid;grid-template-columns:200px 1fr;gap:6px 12px;font-size:13px}
+</style>
+</section>
+
+</main>
+
+<style>
+#modal{position:fixed;inset:0;background:rgba(10,14,22,.55);display:grid;place-items:center;z-index:50;padding:16px}
+#modal[hidden]{display:none}
+.mbox{background:var(--card);border-radius:14px;padding:20px;width:min(640px,100%);max-height:90vh;overflow:auto;border:1px solid var(--line)}
+.mbox h3{margin-bottom:10px}
+.mbox textarea{width:100%;height:260px;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.mfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.mbox label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:10px 0 3px}
+.mbox .in{background:var(--field);border:1px solid var(--line)}
+</style>
+<div id="modal" hidden></div>
+<script type="application/json" id="seed">{"plan_year": 2027, "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "pocs": [{"role": "SBU Head", "name": "Appusamy, JayaKrishnan (354264)"}, {"role": "Community Leader", "name": "Sindhu Srinivas (256052)"}], "communities": [{"id": 1, "name": "Data Engineering & Integration", "captain_role": "Data Engineering Lead", "mission": "Build and run reliable, reusable ingestion, transformation and orchestration patterns across clouds."}, {"id": 2, "name": "Cloud Data Platforms & Modernization", "captain_role": "Cloud Data Platform Lead", "mission": "Be the go-to voice on cloud data platform selection, migration and modernization."}, {"id": 3, "name": "Data Management & Governance", "captain_role": "Data Governance Lead", "mission": "Make data trusted, discoverable and compliant through MDM, quality, catalog and lineage."}, {"id": 4, "name": "Business Intelligence & Analytics", "captain_role": "BI & Analytics Lead", "mission": "Deliver self-service, governed analytics and semantic models that business users adopt."}, {"id": 5, "name": "AI/ML & Generative AI", "captain_role": "AI/GenAI Lead", "mission": "Industrialize ML, GenAI and agentic AI delivery with shared patterns, guardrails and skills."}, {"id": 6, "name": "Data Architecture & AI-Ready Foundations", "captain_role": "Enterprise Data Architecture Lead", "mission": "Set modeling, lakehouse and data-product standards that make client data AI-ready."}, {"id": 7, "name": "Real-Time Data & Streaming", "captain_role": "Streaming Architecture Lead", "mission": "Grow event-driven and real-time capability from ingestion to stream analytics."}, {"id": 8, "name": "AiSQUAD: Innovation & Automation", "captain_role": "Innovation Lead", "mission": "Use AI and automation to lift engineering productivity and publish reusable accelerators."}], "chapters": [{"id": 1, "community_id": 1, "chapter": "Informatica IDMC", "focus": "Cloud integration, ETL/ELT, migration", "ecosystem": "Informatica", "type": "Platform", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 2, "community_id": 1, "chapter": "Azure Data Factory", "focus": "Data ingestion and orchestration", "ecosystem": "Microsoft", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 3, "community_id": 1, "chapter": "AWS Glue", "focus": "Serverless ETL and integration", "ecosystem": "AWS", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 4, "community_id": 1, "chapter": "Apache Spark", "focus": "Distributed data processing", "ecosystem": "Open Source", "type": "Framework", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 5, "community_id": 1, "chapter": "Apache Airflow", "focus": "Workflow orchestration", "ecosystem": "Open Source", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 6, "community_id": 1, "chapter": "dbt", "focus": "Data transformation and analytics engineering", "ecosystem": "Open Source", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 7, "community_id": 1, "chapter": "Python & SQL", "focus": "Data development and automation", "ecosystem": "Open Source", "type": "Language", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 8, "community_id": 2, "chapter": "Microsoft Azure", "focus": "Cloud data platform services", "ecosystem": "Microsoft", "type": "Platform", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 9, "community_id": 2, "chapter": "AWS", "focus": "Cloud data infrastructure", "ecosystem": "AWS", "type": "Platform", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 10, "community_id": 2, "chapter": "GCP", "focus": "Cloud data infrastructure and analytics", "ecosystem": "Google", "type": "Platform", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 11, "community_id": 2, "chapter": "Snowflake", "focus": "Cloud data warehousing", "ecosystem": "Snowflake", "type": "Platform", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 12, "community_id": 2, "chapter": "Databricks", "focus": "Lakehouse and data engineering", "ecosystem": "Databricks", "type": "Platform", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 13, "community_id": 2, "chapter": "Microsoft Fabric", "focus": "Unified data and analytics platform", "ecosystem": "Microsoft", "type": "Platform", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 14, "community_id": 2, "chapter": "Palantir Foundry", "focus": "Enterprise data integration and analytics", "ecosystem": "Independent vendor", "type": "Platform", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 15, "community_id": 2, "chapter": "Azure Synapse Analytics", "focus": "Enterprise data warehousing", "ecosystem": "Microsoft", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 16, "community_id": 2, "chapter": "Amazon Redshift", "focus": "Cloud data warehousing", "ecosystem": "AWS", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 17, "community_id": 2, "chapter": "Google BigQuery", "focus": "Serverless data warehousing", "ecosystem": "Google", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 18, "community_id": 3, "chapter": "Informatica MDM", "focus": "Master data management", "ecosystem": "Informatica", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 19, "community_id": 3, "chapter": "Informatica Data Quality", "focus": "Data profiling, cleansing, validation", "ecosystem": "Informatica", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 20, "community_id": 3, "chapter": "Collibra", "focus": "Data governance and catalog", "ecosystem": "Independent vendor", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 21, "community_id": 3, "chapter": "Alation", "focus": "Data discovery and metadata", "ecosystem": "Independent vendor", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 22, "community_id": 3, "chapter": "Microsoft Purview", "focus": "Data governance, lineage, catalog", "ecosystem": "Microsoft", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 23, "community_id": 3, "chapter": "Ataccama", "focus": "Data quality and MDM", "ecosystem": "Independent vendor", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 24, "community_id": 3, "chapter": "Informatica CDGC", "focus": "Cloud data governance and catalog", "ecosystem": "Informatica", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 25, "community_id": 4, "chapter": "Power BI", "focus": "Reporting and visualization", "ecosystem": "Microsoft", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 26, "community_id": 4, "chapter": "Tableau", "focus": "Data visualization", "ecosystem": "Independent vendor", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 27, "community_id": 4, "chapter": "Qlik Sense", "focus": "Self-service analytics", "ecosystem": "Independent vendor", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 28, "community_id": 4, "chapter": "Looker", "focus": "Semantic modeling and analytics", "ecosystem": "Google", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 29, "community_id": 4, "chapter": "Sigma", "focus": "Cloud-native analytics", "ecosystem": "Independent vendor", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 30, "community_id": 4, "chapter": "SAP Analytics Cloud", "focus": "Enterprise analytics and planning", "ecosystem": "Independent vendor", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 31, "community_id": 5, "chapter": "Azure AI Foundry", "focus": "Enterprise AI development", "ecosystem": "Microsoft", "type": "Platform", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 32, "community_id": 5, "chapter": "Azure OpenAI", "focus": "GenAI and LLM applications", "ecosystem": "Microsoft", "type": "Platform", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 33, "community_id": 5, "chapter": "AWS Bedrock", "focus": "Foundation models and GenAI", "ecosystem": "AWS", "type": "Platform", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 34, "community_id": 5, "chapter": "Google Vertex AI", "focus": "ML and GenAI development", "ecosystem": "Google", "type": "Platform", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 35, "community_id": 5, "chapter": "MLflow", "focus": "MLOps and model lifecycle", "ecosystem": "Open Source", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 36, "community_id": 5, "chapter": "LangChain", "focus": "RAG and LLM applications", "ecosystem": "Open Source", "type": "Framework", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 37, "community_id": 5, "chapter": "LangGraph", "focus": "Agentic AI orchestration", "ecosystem": "Open Source", "type": "Framework", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 38, "community_id": 5, "chapter": "CrewAI", "focus": "Multi-agent AI systems", "ecosystem": "Open Source", "type": "Framework", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 39, "community_id": 5, "chapter": "AutoGen", "focus": "Multi-agent collaboration", "ecosystem": "Open Source", "type": "Framework", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 40, "community_id": 5, "chapter": "PyTorch", "focus": "Deep learning", "ecosystem": "Open Source", "type": "Framework", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 41, "community_id": 5, "chapter": "TensorFlow", "focus": "Machine learning and deep learning", "ecosystem": "Open Source", "type": "Framework", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 42, "community_id": 6, "chapter": "erwin Data Modeler", "focus": "Enterprise data modeling", "ecosystem": "Independent vendor", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 43, "community_id": 6, "chapter": "ER/Studio", "focus": "Logical and physical data modeling", "ecosystem": "Independent vendor", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 44, "community_id": 6, "chapter": "SAP PowerDesigner", "focus": "Enterprise data architecture", "ecosystem": "Independent vendor", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 45, "community_id": 6, "chapter": "Data Vault 2.0", "focus": "Data warehouse modeling", "ecosystem": "Pattern / Method", "type": "Pattern", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 46, "community_id": 6, "chapter": "Delta Lake", "focus": "Lakehouse storage architecture", "ecosystem": "Databricks", "type": "Format", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 47, "community_id": 6, "chapter": "Apache Iceberg", "focus": "Open lakehouse table formats", "ecosystem": "Open Source", "type": "Format", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 48, "community_id": 6, "chapter": "Unity Catalog", "focus": "Data governance and access control", "ecosystem": "Databricks", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 49, "community_id": 6, "chapter": "Apache Parquet", "focus": "Columnar data storage", "ecosystem": "Open Source", "type": "Format", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 50, "community_id": 6, "chapter": "Data Mesh", "focus": "Domain-oriented data architecture", "ecosystem": "Pattern / Method", "type": "Pattern", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 51, "community_id": 6, "chapter": "Data Fabric", "focus": "Integrated data architecture", "ecosystem": "Pattern / Method", "type": "Pattern", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 52, "community_id": 7, "chapter": "Apache Kafka", "focus": "Event streaming", "ecosystem": "Open Source", "type": "Platform", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 53, "community_id": 7, "chapter": "Confluent", "focus": "Enterprise streaming platform", "ecosystem": "Independent vendor", "type": "Platform", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 54, "community_id": 7, "chapter": "Azure Event Hubs", "focus": "Real-time event ingestion", "ecosystem": "Microsoft", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 55, "community_id": 7, "chapter": "Amazon Kinesis", "focus": "Streaming data processing", "ecosystem": "AWS", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 56, "community_id": 7, "chapter": "Apache Flink", "focus": "Stateful stream processing", "ecosystem": "Open Source", "type": "Framework", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 57, "community_id": 7, "chapter": "Debezium", "focus": "Change Data Capture", "ecosystem": "Open Source", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 58, "community_id": 7, "chapter": "Spark Structured Streaming", "focus": "Streaming analytics", "ecosystem": "Open Source", "type": "Framework", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 59, "community_id": 8, "chapter": "GitHub Copilot", "focus": "AI-assisted engineering", "ecosystem": "Microsoft", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 60, "community_id": 8, "chapter": "Power Automate", "focus": "Workflow automation", "ecosystem": "Microsoft", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 61, "community_id": 8, "chapter": "Python Automation", "focus": "Engineering productivity", "ecosystem": "Open Source", "type": "Language", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 62, "community_id": 8, "chapter": "Azure AI Automation", "focus": "Intelligent automation", "ecosystem": "Microsoft", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 63, "community_id": 8, "chapter": "BlueBolt", "focus": "Innovation and reusable accelerators", "ecosystem": "Internal", "type": "Accelerator", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}, {"id": 64, "community_id": 8, "chapter": "GitHub Actions / Azure DevOps", "focus": "CI/CD and DevOps automation", "ecosystem": "Microsoft", "type": "Tool", "primary_id": "", "primary_name": "", "secondary_id": "", "secondary_name": "", "members": null, "certified": null, "tier": ""}], "activities": [{"id": "1.1.1", "area_no": 1, "area": "Chapter Team Rollout", "init_no": "1.1", "initiative": "Chapter lead finalization", "activity": "Chapter Lead identification for each technology", "core": "", "owner": "Community Leader", "start": "Jan", "end": "Feb", "status": "Not Started", "deliverable": "Primary + secondary lead named for all chapters", "source": "Original"}, {"id": "1.1.2", "area_no": 1, "area": "Chapter Team Rollout", "init_no": "1.1", "initiative": "Chapter lead finalization", "activity": "Kick-off call with chapter leads", "core": "", "owner": "Chapter Captains", "start": "Feb", "end": "Feb", "status": "Not Started", "deliverable": "Kick-off held; charter and expectations shared", "source": "Original"}, {"id": "1.1.3", "area_no": 1, "area": "Chapter Team Rollout", "init_no": "1.1", "initiative": "Chapter lead finalization", "activity": "Account database formation", "core": "", "owner": "Chapter Captains", "start": "Feb", "end": "Mar", "status": "Not Started", "deliverable": "Accounts-by-technology register populated", "source": "Original"}, {"id": "1.2.1", "area_no": 1, "area": "Chapter Team Rollout", "init_no": "1.2", "initiative": "Chapter launch with community members", "activity": "Community member identification", "core": "", "owner": "Chapter Leads", "start": "Feb", "end": "Mar", "status": "Not Started", "deliverable": "Member roster per chapter", "source": "Original"}, {"id": "1.2.2", "area_no": 1, "area": "Chapter Team Rollout", "init_no": "1.2", "initiative": "Chapter launch with community members", "activity": "Kick-off for each chapter for each SBU (with community chapter captains, leads and EDLs)", "core": "", "owner": "Chapter Captains", "start": "Mar", "end": "Apr", "status": "Not Started", "deliverable": "Kick-off held in every SBU", "source": "Original"}, {"id": "1.2.3", "area_no": 1, "area": "Chapter Team Rollout", "init_no": "1.2", "initiative": "Chapter launch with community members", "activity": "Kick-off with all community members for every chapter and SMs", "core": "", "owner": "Community Leader", "start": "Apr", "end": "Apr", "status": "Not Started", "deliverable": "All-hands launch completed", "source": "Original"}, {"id": "2.1.1", "area_no": 2, "area": "Governance", "init_no": "2.1", "initiative": "Monthly community connect", "activity": "Chapter Captain to set up monthly connect for chapter members on community topics", "core": "Fixed monthly slot and agenda template", "owner": "Chapter Captains", "start": "Mar", "end": "Dec", "status": "Not Started", "deliverable": "12-month connect calendar; attendance tracked", "source": "Original"}, {"id": "2.2.1", "area_no": 2, "area": "Governance", "init_no": "2.2", "initiative": "Connect between Chapter Captain and Chapter Leads", "activity": "Chapter Captain to set up connects with Chapter Leads", "core": "Monthly captain-lead sync", "owner": "Chapter Captains", "start": "Feb", "end": "Dec", "status": "Not Started", "deliverable": "Monthly sync notes and actions", "source": "Original"}, {"id": "2.3.1", "area_no": 2, "area": "Governance", "init_no": "2.3", "initiative": "KPI reporting", "activity": "Publish monthly KPI scorecard", "core": "KPI definitions approved (Action 3)", "owner": "Community Leader", "start": "Mar", "end": "Dec", "status": "Not Started", "deliverable": "Monthly scorecard", "source": "Proposed"}, {"id": "2.4.1", "area_no": 2, "area": "Governance", "init_no": "2.4", "initiative": "Quarterly review", "activity": "Quarterly review with SBU Head; adjust plan based on demand", "core": "Review outcomes and re-prioritize", "owner": "Community Leader", "start": "Mar", "end": "Dec", "status": "Not Started", "deliverable": "Quarterly review notes and plan changes", "source": "Proposed"}, {"id": "2.5.1", "area_no": 2, "area": "Governance", "init_no": "2.5", "initiative": "Community health check", "activity": "Annual member survey and chapter health review", "core": "Survey and health score", "owner": "Community Leader", "start": "Nov", "end": "Dec", "status": "Not Started", "deliverable": "Health report and next-year plan", "source": "Proposed"}, {"id": "3.1.1", "area_no": 3, "area": "Knowledge Sharing", "init_no": "3.1", "initiative": "Tech Talk sessions", "activity": "Chapter Captain to track events", "core": "Launch the calendar", "owner": "Chapter Captains", "start": "Feb", "end": "Dec", "status": "Not Started", "deliverable": "Shared events calendar live", "source": "Original"}, {"id": "3.1.2", "area_no": 3, "area": "Knowledge Sharing", "init_no": "3.1", "initiative": "Tech Talk sessions", "activity": "Chapter Captain to ensure publishing of the calendar and participation / volunteering", "core": "Plan for topics and SMEs", "owner": "Chapter Captains", "start": "Mar", "end": "Dec", "status": "Not Started", "deliverable": "Topic and speaker plan per quarter", "source": "Original"}, {"id": "3.2.1", "area_no": 3, "area": "Knowledge Sharing", "init_no": "3.2", "initiative": "Ask the Expert", "activity": "Chapter Captain to socialize and ensure subscription", "core": "Launch the channel (MS Teams)", "owner": "Chapter Captains", "start": "Mar", "end": "Dec", "status": "Not Started", "deliverable": "Channel live; members subscribed", "source": "Original"}, {"id": "3.2.2", "area_no": 3, "area": "Knowledge Sharing", "init_no": "3.2", "initiative": "Ask the Expert", "activity": "Ensure SME participation", "core": "Ensure SME participation", "owner": "Chapter Leads", "start": "Mar", "end": "Dec", "status": "Not Started", "deliverable": "SME roster and response rota", "source": "Original"}, {"id": "3.3.1", "area_no": 3, "area": "Knowledge Sharing", "init_no": "3.3", "initiative": "Community Mailer", "activity": "Socialize the mailer and share success stories", "core": "Share mailer with latest trends, community activities, success stories", "owner": "Community Leader", "start": "Apr", "end": "Dec", "status": "Not Started", "deliverable": "Monthly mailer issued", "source": "Original"}, {"id": "3.4.1", "area_no": 3, "area": "Knowledge Sharing", "init_no": "3.4", "initiative": "Case Study across each technology", "activity": "Each chapter lead nominates and publishes case studies", "core": "Case study template", "owner": "Chapter Leads", "start": "Apr", "end": "Dec", "status": "Not Started", "deliverable": "Case studies published to library", "source": "Proposed"}, {"id": "3.5.1", "area_no": 3, "area": "Knowledge Sharing", "init_no": "3.5", "initiative": "Monthly virtual Connect", "activity": "Host monthly virtual connect across the community", "core": "Agenda, recording, follow-ups", "owner": "Chapter Captains", "start": "Mar", "end": "Dec", "status": "Not Started", "deliverable": "Monthly connect held", "source": "Proposed"}, {"id": "4.1.1", "area_no": 4, "area": "Delivery Support", "init_no": "4.1", "initiative": "Delivery Audit rollout", "activity": "Identify projects and set up audit", "core": "Identify SMEs; define checklist", "owner": "Chapter Leads", "start": "Apr", "end": "Jun", "status": "Not Started", "deliverable": "Audit checklist approved; pilot projects chosen", "source": "Original"}, {"id": "4.2.1", "area_no": 4, "area": "Delivery Support", "init_no": "4.2", "initiative": "Community Architecture insight with Client ARB", "activity": "Chapter Captain to work with EDLs for key accounts to set up such connects and identify topics", "core": "", "owner": "Chapter Captains", "start": "May", "end": "Dec", "status": "Not Started", "deliverable": "Architecture insight sessions held with key accounts", "source": "Original"}, {"id": "5.1.1", "area_no": 5, "area": "Innovation", "init_no": "5.1", "initiative": "Identify the key innovations", "activity": "Collect ideas from chapters; shortlist and route to AiSQUAD / BlueBolt", "core": "Innovation intake form", "owner": "Innovation Lead", "start": "Apr", "end": "Dec", "status": "Not Started", "deliverable": "Quarterly shortlist of innovations", "source": "Proposed"}, {"id": "6.1.1", "area_no": 6, "area": "Academy", "init_no": "6.1", "initiative": "Certification drive", "activity": "Define certification paths per chapter and run drives", "core": "Certification baseline", "owner": "Chapter Leads", "start": "Mar", "end": "Dec", "status": "Not Started", "deliverable": "Cert paths published; drive results tracked", "source": "Proposed"}, {"id": "6.2.1", "area_no": 6, "area": "Academy", "init_no": "6.2", "initiative": "Content creation - Training materials", "activity": "Create and curate training content per chapter", "core": "", "owner": "Chapter Leads", "start": "Apr", "end": "Dec", "status": "Not Started", "deliverable": "Training library per chapter", "source": "Proposed"}, {"id": "6.3.1", "area_no": 6, "area": "Academy", "init_no": "6.3", "initiative": "CCP materials", "activity": "Prepare CCP materials", "core": "", "owner": "Chapter Leads", "start": "May", "end": "Sep", "status": "Not Started", "deliverable": "CCP materials ready", "source": "Proposed"}, {"id": "6.4.1", "area_no": 6, "area": "Academy", "init_no": "6.4", "initiative": "Upskilling on new BI tools", "activity": "Run upskilling on new BI tools (extend to new tools in other chapters)", "core": "", "owner": "BI & Analytics Lead", "start": "May", "end": "Dec", "status": "Not Started", "deliverable": "Upskilling sessions delivered", "source": "Proposed"}], "actions": [{"id": 1, "action": "Finalize community areas and monthly activities baseline", "owner": "Community Leader", "due": "2026-12-18", "priority": "High", "status": "Open", "source": "Original"}, {"id": 2, "action": "Nominate Community leads and Chapter SMEs", "owner": "Community Leader", "due": "2027-01-15", "priority": "High", "status": "Open", "source": "Original"}, {"id": 3, "action": "Approve KPI targets and quarterly reporting", "owner": "SBU Head", "due": "2027-01-29", "priority": "High", "status": "Open", "source": "Original"}, {"id": 4, "action": "Review outcomes and adjust based on demand", "owner": "SBU Head", "due": "2027-03-31", "priority": "Medium", "status": "Open", "source": "Original"}, {"id": 5, "action": "Name one Chapter Captain per community (8) and record ID and name", "owner": "Community Leader", "due": "2027-01-08", "priority": "High", "status": "Open", "source": "Proposed"}, {"id": 6, "action": "Tier the 64 chapters (Tier 1 active now / Tier 2 next / Tier 3 watch) and phase the launch", "owner": "Community Leader", "due": "2027-01-15", "priority": "High", "status": "Open", "source": "Proposed"}, {"id": 7, "action": "Name primary and secondary leads for Tier 1 chapters first", "owner": "Chapter Captains", "due": "2027-02-12", "priority": "High", "status": "Open", "source": "Proposed"}, {"id": 8, "action": "Extend the Accounts register beyond BI to every chapter's technology", "owner": "Chapter Captains", "due": "2027-03-15", "priority": "Medium", "status": "Open", "source": "Proposed"}, {"id": 9, "action": "Create Teams channel structure, shared calendar and mailer template", "owner": "Community Leader", "due": "2027-02-26", "priority": "Medium", "status": "Open", "source": "Proposed"}, {"id": 10, "action": "Capture baseline: members, certifications and active accounts per chapter", "owner": "Chapter Leads", "due": "2027-03-31", "priority": "Medium", "status": "Open", "source": "Proposed"}, {"id": 11, "action": "Confirm glossary and role definitions (Captain, Lead, SME, EDL, SM)", "owner": "Community Leader", "due": "2027-01-15", "priority": "Low", "status": "Open", "source": "Proposed"}, {"id": 12, "action": "Map the Old Communities sheet to the new structure, then archive it", "owner": "Community Leader", "due": "2027-01-29", "priority": "Low", "status": "Open", "source": "Proposed"}], "kpis": [{"id": 1, "area": "Rollout", "kpi": "Chapters with primary and secondary lead named", "unit": "%", "target": "100% of Tier 1 by Mar; 100% of all by Jun", "frequency": "Monthly", "owner": "Community Leader", "source": "Calculated from Chapters"}, {"id": 2, "area": "Engagement", "kpi": "Associates enrolled in at least one chapter", "unit": "count", "target": "TBD - set after baseline", "frequency": "Monthly", "owner": "Chapter Captains", "source": "Chapters (Members)"}, {"id": 3, "area": "Engagement", "kpi": "Monthly connect attendance rate", "unit": "%", "target": "60% of enrolled members", "frequency": "Monthly", "owner": "Chapter Captains", "source": "Attendance log"}, {"id": 4, "area": "Knowledge sharing", "kpi": "Tech talks delivered", "unit": "count", "target": "1 per community per month (96 a year)", "frequency": "Monthly", "owner": "Chapter Captains", "source": "Events calendar"}, {"id": 5, "area": "Knowledge sharing", "kpi": "Ask the Expert questions answered within 2 business days", "unit": "%", "target": "90%", "frequency": "Monthly", "owner": "Chapter Leads", "source": "Teams channel"}, {"id": 6, "area": "Knowledge sharing", "kpi": "Case studies published", "unit": "count", "target": "1 per Tier 1 chapter per half-year", "frequency": "Quarterly", "owner": "Chapter Leads", "source": "Case study library"}, {"id": 7, "area": "Delivery support", "kpi": "Accounts covered by a delivery audit or architecture insight session", "unit": "count", "target": "TBD - set with SBU Head", "frequency": "Quarterly", "owner": "Chapter Captains", "source": "Accounts register"}, {"id": 8, "area": "Innovation", "kpi": "Innovations or accelerators contributed to BlueBolt", "unit": "count", "target": "2 per community per year", "frequency": "Quarterly", "owner": "Innovation Lead", "source": "BlueBolt intake"}, {"id": 9, "area": "Academy", "kpi": "Certified associates", "unit": "count", "target": "TBD - set after baseline", "frequency": "Quarterly", "owner": "Chapter Leads", "source": "Chapters (Certified)"}, {"id": 10, "area": "Health", "kpi": "Member satisfaction (survey score)", "unit": "score", "target": "TBD - set after first survey", "frequency": "Annual", "owner": "Community Leader", "source": "Annual survey"}], "accounts": [{"portfolio": "Auto", "account": "Toyota", "project_id": "1000382474", "project": "Toyota -Workout Reporting Tran", "chapter": "AWS QuickSight", "tech": "AWS QuickSight", "resources": 3, "location": "Offshore-Onsite", "designation": "A", "poc_id": "625707", "poc_name": "Vignesh.S", "note": "Project name looks truncated; QuickSight has no chapter yet; confirm Designation 'A'"}, {"portfolio": "Auto", "account": "Toyota", "project_id": "", "project": "", "chapter": "Power BI", "tech": "PowerBI", "resources": null, "location": "", "designation": "", "poc_id": "", "poc_name": "", "note": "Second tool on same account; details to be updated"}], "review": [{"p": "High", "area": "Structure", "finding": "The same technology list is maintained in two places (Communities and Chapter Captains) with different names (IDMC vs Informatica IDMC, Palantir vs Palantir Foundry, Kafka vs Apache Kafka, and so on).", "fix": "Chapters is now the single master list. Community chapter counts, staffing and members are calculated from it, so they cannot drift."}, {"p": "High", "area": "Roles", "finding": "Read Me promises primary and secondary leads per technology, but the sheet has one Associate ID/Name slot per chapter. 'Captain', 'Lead' and 'Community Leader' are used loosely.", "fix": "Added Primary and Secondary lead columns and a Staffed / Open status. Role definitions are on the Guide tab."}, {"p": "High", "area": "Scale", "finding": "64 chapters across 8 communities launched at once (about 8 chapters per captain) risks thin leadership and quiet chapters.", "fix": "Add a Tier column. Launch Tier 1 first, set a minimum-viable-chapter rule (named lead pair, 1 talk per quarter, 1 case study per half), and review Tier 3 chapters for merging or sunsetting."}, {"p": "High", "area": "Measurement", "finding": "Action item 3 asks to approve KPI targets, but there are no KPIs, baselines or scorecard in the workbook.", "fix": "New KPI tab with 10 starter KPIs. Targets marked TBD need a baseline first."}, {"p": "High", "area": "Execution Approach", "finding": "The month grid is empty, with no owner, status or dates. Merged cells block sorting and filtering. Several initiatives (3.4, 3.5, 5.1, 6.1 to 6.4) have no activities.", "fix": "Flattened to one row per activity with owner, start and end month, status and deliverable. The month grid draws itself from start and end. Missing activities are filled in and tagged Proposed."}, {"p": "Medium", "area": "Accounts", "finding": "The 'Accounts across skills' sheet only has BI columns and one Toyota row. The project name looks cut off, the second row is incomplete, and Designation 'A' is unexplained.", "fix": "Generalized to any chapter technology, with a chapter column that links to the Chapters list. Data-quality notes flag the open points. The sheet is still mostly to be updated."}, {"p": "Medium", "area": "Coverage", "finding": "AWS QuickSight is used on a live account but has no chapter. The BI community covers Power BI, Tableau, Qlik, Looker, Sigma and SAC only.", "fix": "See Suggested new chapters. Validate others against account demand before adding."}, {"p": "Medium", "area": "Plan", "finding": "The plan has no year and no cadence. Month columns are plain Jan to Dec.", "fix": "Plan year set to 2027 (editable on the Guide tab). Roadmap shows the plan year and highlights overdue items."}, {"p": "Medium", "area": "Readme", "finding": "Read Me describes sheets that no longer exist under those names (Activities, Chapter Leads) and omits Communities, Execution Approach and Old Communities.", "fix": "Guide tab rewritten to match the actual tabs, with owners and a change log."}, {"p": "Low", "area": "Hygiene", "finding": "Typos and formatting: 'Inovation', '1, Chapter Team Rollout', cut-off 'Septembe' header, inconsistent 'Kick Off' / 'Kick-off'.", "fix": "Corrected throughout."}, {"p": "Low", "area": "Glossary", "finding": "Acronyms (SBU, EDL, ARB, CCP, SM, SME) are not defined.", "fix": "Glossary added. SBU, SME and ARB are standard; EDL, CCP and SM are marked 'confirm' because I inferred them."}, {"p": "Low", "area": "Old Communities", "finding": "The Old Communities tab was not in the screenshots I received, so it is not carried over.", "fix": "Paste or attach it and I will map it to the new structure (Action 12)."}], "new_chapters": [{"chapter": "AWS QuickSight", "community_id": 4, "why": "Already in use on the Toyota account; no chapter today.", "evidence": "In your Accounts sheet"}, {"chapter": "Data Observability & Quality Engineering", "community_id": 3, "why": "Tools like Great Expectations, Soda and Monte Carlo complement IDQ and Ataccama; data contracts and pipeline monitoring are a growing ask.", "evidence": "Validate with demand"}, {"chapter": "Data Security, Privacy & Compliance", "community_id": 3, "why": "Access control, masking and regulatory work sit across governance tools and are not owned by any chapter.", "evidence": "Validate with demand"}, {"chapter": "Semantic Layer & Metrics", "community_id": 4, "why": "Links BI, dbt and AI: governed metrics make both dashboards and GenAI answers consistent.", "evidence": "Validate with demand"}, {"chapter": "LLMOps, Evaluation & Responsible AI", "community_id": 5, "why": "MLflow covers MLOps; GenAI needs evaluation, guardrails and monitoring as a separate skill.", "evidence": "Validate with demand"}, {"chapter": "Vector Search & RAG Data Engineering", "community_id": 5, "why": "RAG quality depends on chunking, embeddings and vector stores; today only the LangChain chapter is nearby.", "evidence": "Validate with demand"}, {"chapter": "Agent Interoperability (MCP and tool use)", "community_id": 5, "why": "Agent frameworks are covered; the standards that connect agents to enterprise data are not.", "evidence": "Validate with demand"}, {"chapter": "Legacy-to-Cloud Data Migration", "community_id": 2, "why": "Teradata, Oracle and Netezza modernization is a repeatable offering that spans several platform chapters.", "evidence": "Validate with demand"}, {"chapter": "Data Platform FinOps", "community_id": 2, "why": "Cost control on Snowflake, Databricks and cloud warehouses is a frequent client concern.", "evidence": "Validate with demand"}, {"chapter": "Managed ELT Connectors (Fivetran, Matillion)", "community_id": 1, "why": "Common alternative to hand-built ingestion alongside ADF, Glue and IDMC.", "evidence": "Validate with demand"}, {"chapter": "Data Products & Marketplace", "community_id": 6, "why": "Turns Data Mesh and Data Fabric theory into delivery practice: ownership, SLAs and discovery.", "evidence": "Validate with demand"}, {"chapter": "Infrastructure as Code & DataOps", "community_id": 8, "why": "Terraform and environment automation sit beside the existing CI/CD chapter.", "evidence": "Validate with demand"}], "glossary": [], "roles": [["SBU Head", "Sponsor. Approves KPI targets and reviews outcomes quarterly."], ["Community Leader", "Owns the whole programme: cadence, scorecard, mailer, escalation."], ["Chapter Captain", "One per community. Runs the community's connects and talks; coaches the leads."], ["Chapter Lead (Primary / Secondary)", "One pair per technology. Keeps the chapter active: members, SMEs, case studies, certifications."], ["SME", "Answers questions and speaks at tech talks."]], "lists": {"status_act": ["Not Started", "In Progress", "Completed", "At Risk", "On Hold"], "status_action": ["Open", "In Progress", "Done", "Blocked"], "tiers": ["Tier 1", "Tier 2", "Tier 3"], "priority": ["High", "Medium", "Low"], "ecosystems": ["AWS", "Databricks", "Google", "Independent vendor", "Informatica", "Internal", "Microsoft", "Open Source", "Pattern / Method", "Snowflake"], "types": ["Accelerator", "Format", "Framework", "Language", "Pattern", "Platform", "Tool"]}}</script>
+<script>
+const D=JSON.parse(document.getElementById('seed').textContent);
+const KEY='mleu_plan_v2';
+const clone=o=>JSON.parse(JSON.stringify(o));
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const sum=a=>a.reduce((x,y)=>x+y,0);
+
+/* ---------- state ---------- */
+function fresh(){
+  const s={v:2,plan_year:D.plan_year,communities:clone(D.communities),chapters:clone(D.chapters),activities:clone(D.activities),
+    actions:clone(D.actions),kpis:clone(D.kpis),accounts:clone(D.accounts),added:[]};
+  s.communities.forEach(c=>{c.captain_id='';c.captain_name=''});
+  s.kpis.forEach(k=>{k.baseline='';k.actual=''});
+  return s;
+}
+function load(){try{const t=localStorage.getItem(KEY);if(t){const s=JSON.parse(t);if(s&&s.v===2&&s.chapters)return s}}catch(e){}return null}
+let S=load()||fresh();
+S.accounts.forEach((a,i)=>{if(!a.id)a.id=i+1});
+let timer;
+function flash(t){const e=$('#savestate');if(e)e.textContent=t}
+function save(){flash('Saving…');clearTimeout(timer);timer=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));flash('Saved in this browser')}catch(e){flash('Not saved: browser storage unavailable')}},250)}
+
+/* ---------- helpers ---------- */
+const MONTHS=D.months;
+const comm=id=>S.communities.find(c=>c.id==id)||{name:'?'};
+const chStatus=c=>{const p=!!String(c.primary_name||'').trim(),s=!!String(c.secondary_name||'').trim();return p&&s?'Staffed':(p||s?'Partial':'Open')};
+const badge=t=>t?`<span class="badge b-${slug(t)}">${esc(t)}</span>`:'';
+function dueFlag(a){if(a.status==='Done'||!a.due)return'';const t=new Date();t.setHours(0,0,0,0);const d=new Date(a.due+'T00:00:00');const n=Math.round((d-t)/864e5);return n<0?'Overdue':(n<=14?'Due soon':'')}
+const fmtDate=s=>{if(!s)return'';const d=new Date(s+'T00:00:00');return d.toLocaleDateString('en-US',{day:'2-digit',month:'short',year:'numeric'})};
+function sel(opts,val,attrs,blank){return `<select class="in" ${attrs}>${blank!=null?`<option value="">${esc(blank)}</option>`:''}${opts.map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('')}</select>`}
+function stacked(parts){const t=sum(parts.map(p=>p.v))||1;return `<div class="bar" role="img" aria-label="${parts.map(p=>p.v+' '+p.l).join(', ')}">${parts.map(p=>`<i class="s-${slug(p.l)}" style="width:${p.v/t*100}%" title="${p.l}: ${p.v}"></i>`).join('')}</div>`}
+function csv(rows,cols){const q=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return [cols.map(c=>q(c[0])).join(','),...rows.map(r=>cols.map(c=>q(typeof c[1]==='function'?c[1](r):r[c[1]])).join(','))].join('\n')}
+
+/* ---------- modal ---------- */
+function modal(title,html,buttons){const m=$('#modal');m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h3>${esc(title)}</h3><div>${html}</div><div class="mfoot"></div></div>`;
+  const f=$('.mfoot',m);buttons.forEach(b=>{const e=document.createElement('button');e.className='btn'+(b.pri?' pri':'');e.textContent=b.t;e.onclick=()=>b.fn(e);f.appendChild(e)});
+  m.hidden=false;const first=m.querySelector('input,select,textarea,button');if(first)first.focus()}
+const closeModal=()=>{$('#modal').hidden=true};
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function showText(title,text,note){modal(title,`${note?`<p class="sub">${note}</p>`:''}<textarea id="mta" readonly>${esc(text)}</textarea>`,
+  [{t:'Close',fn:closeModal},{t:'Copy',pri:1,fn:async b=>{try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch(e){$('#mta').select();b.textContent='Press Ctrl/Cmd+C'}}}]);$('#mta').select()}
+function formModal(title,fields,ok){modal(title,fields.map(f=>`<label for="f-${f.k}">${esc(f.l)}</label>`+(f.opts?`<select class="in" id="f-${f.k}">${f.opts.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select>`:`<input class="in" id="f-${f.k}" value="${esc(f.v||'')}">`)).join(''),
+  [{t:'Cancel',fn:closeModal},{t:'Add',pri:1,fn:()=>{const o={};fields.forEach(f=>o[f.k]=$('#f-'+f.k).value.trim());if(ok(o)!==false)closeModal()}}])}
+
+/* ---------- tabs ---------- */
+const TABS=[['overview','Overview'],['communities','Communities'],['chapters','Chapters'],['roadmap','Roadmap'],['actions','Action Items'],['kpis','KPIs'],['accounts','Accounts'],['insights','Insights'],['guide','Guide']];
+const R={};let cur='';
+$('#tabs').innerHTML=TABS.map(t=>`<button data-tab="${t[0]}">${t[1]}</button>`).join('');
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.tab,true)});
+function show(t,setHash){if(!R[t])t='overview';cur=t;TABS.forEach(x=>{$('#p-'+x[0]).hidden=x[0]!==t});
+  document.querySelectorAll('#tabs button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.tab===t)||0);
+  document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  R[t]();if(setHash&&location.hash!=='#'+t){try{location.hash=t}catch(e){}}window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(R[t]&&t!==cur)show(t,false)});
+
+/* ---------- generic edit handler ---------- */
+const AFTER={};
+document.addEventListener('change',e=>{const el=e.target;const k=el.dataset.k;if(!k)return;
+  const it=S[k].find(x=>String(x.id)===el.dataset.id);if(!it)return;
+  let v=el.value;if(el.dataset.num)v=v===''?null:Math.max(0,+v);it[el.dataset.f]=v;save();if(AFTER[k])AFTER[k](it,el)});
+const ed=(k,it,f,extra='')=>`data-k="${k}" data-id="${it.id}" data-f="${f}" ${extra}`;
+const inp=(k,it,f,ph='',cls='')=>`<input class="in ${cls}" ${ed(k,it,f)} value="${esc(it[f])}" placeholder="${esc(ph)}">`;
+
+/* ================= OVERVIEW ================= */
+R.overview=()=>{
+  const ch=S.chapters,st=ch.map(chStatus),n=ch.length,staffed=st.filter(x=>x==='Staffed').length,partial=st.filter(x=>x==='Partial').length,open=n-staffed-partial;
+  const members=sum(ch.map(c=>+c.members||0)),acts=S.activities,done=acts.filter(a=>a.status==='Completed').length;
+  const openA=S.actions.filter(a=>a.status!=='Done'),over=openA.filter(a=>dueFlag(a)==='Overdue').length;
+  const tile=(l,v,s)=>`<div class="tile"><div class="tl">${l}</div><div class="tv">${v}</div><div class="ts">${s}</div></div>`;
+  const tiles=tile('Communities',S.communities.length,'main practice areas')+tile('Chapters',n,'one per technology')+
+    tile('Leads named',n?Math.round(staffed/n*100)+'%':'0%',`${staffed} staffed, ${partial} partial, ${open} open`)+
+    tile('Members',members.toLocaleString(),'enrolled across chapters')+tile('Roadmap',`${done}/${acts.length}`,'activities completed')+
+    tile('Open actions',openA.length,over?`${over} overdue`:'none overdue');
+  const byC=S.communities.map(c=>{const l=ch.filter(x=>x.community_id==c.id).map(chStatus);const s=l.filter(x=>x==='Staffed').length,p=l.filter(x=>x==='Partial').length;
+    return `<div class="hrow"><span>${esc(c.name)}</span>${stacked([{v:s,l:'Staffed'},{v:p,l:'Partial'},{v:l.length-s-p,l:'Open'}])}<span class="n">${s}/${l.length}</span></div>`}).join('');
+  const load=MONTHS.map((m,i)=>sum(acts.map(a=>MONTHS.indexOf(a.start)<=i&&i<=MONTHS.indexOf(a.end)?1:0)));const mx=Math.max(1,...load);
+  const cols=MONTHS.map((m,i)=>`<div><em>${load[i]}</em><b style="height:${load[i]/mx*100}%"></b><span>${m}</span></div>`).join('');
+  const areas=[...new Map(acts.map(a=>[a.area_no,a.area])).entries()].sort((a,b)=>a[0]-b[0]);
+  const byA=areas.map(([no,nm])=>{const l=acts.filter(a=>a.area_no==no);const c=s=>l.filter(a=>a.status===s).length;
+    return `<div class="hrow"><span>${no}. ${esc(nm)}</span>${stacked(D.lists.status_act.map(s=>({v:c(s),l:s})))}<span class="n">${l.length}</span></div>`}).join('');
+  const eco={};ch.forEach(c=>eco[c.ecosystem]=(eco[c.ecosystem]||0)+1);const em=Math.max(...Object.values(eco));
+  const byE=Object.entries(eco).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="hrow"><span>${esc(k)}</span><div class="bar"><i style="width:${v/em*100}%;background:var(--teal)"></i></div><span class="n">${v}</span></div>`).join('');
+  const nx=openA.slice().sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,5).map(a=>`<div class="next"><span>${esc(a.action)}<div class="sub">${esc(a.owner)} · ${fmtDate(a.due)}</div></span><span>${badge(dueFlag(a))}</span></div>`).join('')||'<p class="sub">All actions are done.</p>';
+  $('#p-overview').querySelector('.ov')?.remove();
+  $('#p-overview').insertAdjacentHTML('beforeend',`<div class="ov"><p class="lead">Live view of the community programme. Numbers update as you edit the other tabs. Start with the open actions, then name chapter leads.</p>
+  <div class="tiles">${tiles}</div><div class="grid2">
+  <div class="card"><h3>Chapter leads named, by community</h3>${byC}<div class="legend"><span><i style="background:var(--green)"></i>Staffed (primary + secondary)</span><span><i style="background:var(--amber)"></i>Partial</span><span><i style="background:var(--teal);opacity:.55"></i>Open</span></div></div>
+  <div class="card"><h3>Roadmap load: activities running each month, ${S.plan_year}</h3><div class="cols">${cols}</div></div>
+  <div class="card"><h3>Roadmap status by key area</h3>${byA}<div class="legend">${D.lists.status_act.map(s=>`<span><i class="s-${slug(s)}"></i>${s}</span>`).join('')}</div></div>
+  <div class="card"><h3>Next actions</h3>${nx}<p style="margin:10px 0 0"><button class="btn sm" data-go="actions">See all actions</button></p></div></div></div>`);
+};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go,true)});
+
+/* ================= COMMUNITIES ================= */
+R.communities=()=>{const P=$('#p-communities');
+  P.querySelector('.cm')?.remove();
+  P.insertAdjacentHTML('beforeend',`<div class="cm"><p class="lead">Eight communities, each with a Chapter Captain who coaches the chapter leads. Enter the captain's ID and name below; click a chapter to jump to it.</p><div class="cgrid">${S.communities.map(c=>{
+    const ch=S.chapters.filter(x=>x.community_id==c.id),st=ch.map(chStatus),s=st.filter(x=>x==='Staffed').length;
+    return `<div class="card ccard"><h3><span class="cnum">${c.id}</span>${esc(c.name)}</h3><p class="cmis">${esc(c.mission)}</p>
+    <div class="fld"><span class="sub">Captain role</span><span>${esc(c.captain_role)}</span></div>
+    <div class="fld"><span class="sub">Captain ID</span>${inp('communities',c,'captain_id','e.g. 123456')}</div>
+    <div class="fld"><span class="sub">Captain name</span>${inp('communities',c,'captain_name','Name')}</div>
+    <div class="cstats"><div><b>${ch.length}</b><span>chapters</span></div><div><b>${s}</b><span>staffed</span></div><div><b>${sum(ch.map(x=>+x.members||0))}</b><span>members</span></div></div>
+    ${stacked([{v:s,l:'Staffed'},{v:st.filter(x=>x==='Partial').length,l:'Partial'},{v:ch.length-s-st.filter(x=>x==='Partial').length,l:'Open'}])}
+    <div class="chips">${ch.map((x,i)=>`<button class="chip" data-chap="${x.id}"><i style="background:${st[i]==='Staffed'?'var(--green)':st[i]==='Partial'?'var(--amber)':'var(--grey)'}"></i>${esc(x.chapter)}</button>`).join('')}</div>
+    <p style="margin:12px 0 0"><button class="btn sm" data-commf="${c.id}">View in Chapters table</button></p></div>`}).join('')}</div></div>`)};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-chap]');if(a){const c=S.chapters.find(x=>x.id==a.dataset.chap);CF={q:c.chapter,comm:'',eco:'',type:'',status:'',tier:''};show('chapters',true)}
+  const b=e.target.closest('[data-commf]');if(b){CF={q:'',comm:b.dataset.commf,eco:'',type:'',status:'',tier:''};show('chapters',true)}});
+
+/* ================= CHAPTERS ================= */
+let CF={q:'',comm:'',eco:'',type:'',status:'',tier:''};
+const chapCols=[['ID','id'],['Community',c=>comm(c.community_id).name],['Chapter','chapter'],['Key focus','focus'],['Ecosystem','ecosystem'],['Type','type'],['Primary lead ID','primary_id'],['Primary lead name','primary_name'],['Secondary lead ID','secondary_id'],['Secondary lead name','secondary_name'],['Members','members'],['Certified','certified'],['Tier','tier'],['Lead status',chStatus]];
+function chapFiltered(){const f=CF,q=f.q.toLowerCase();return S.chapters.filter(c=>(!q||(c.chapter+' '+c.focus+' '+c.primary_name+' '+c.secondary_name).toLowerCase().includes(q))&&(!f.comm||c.community_id==f.comm)&&(!f.eco||c.ecosystem===f.eco)&&(!f.type||c.type===f.type)&&(!f.status||chStatus(c)===f.status)&&(!f.tier||c.tier===f.tier))}
+function chapRows(){const rows=chapFiltered();$('#ch-count').textContent=`${rows.length} of ${S.chapters.length} chapters`;
+  $('#ch-body').innerHTML=rows.length?rows.map(c=>`<tr><td>${c.id}</td><td><b>${esc(c.chapter)}</b>${c.proposed?'<span class="tag">Proposed</span>':''}<div class="sub">${esc(comm(c.community_id).name)}</div></td><td>${esc(c.focus)}</td><td>${esc(c.ecosystem)}</td><td>${esc(c.type)}</td>
+  <td><div class="pair">${inp('chapters',c,'primary_id','ID')}${inp('chapters',c,'primary_name','Primary lead')}</div></td>
+  <td><div class="pair">${inp('chapters',c,'secondary_id','ID')}${inp('chapters',c,'secondary_name','Secondary lead')}</div></td>
+  <td><input class="in num" type="number" min="0" ${ed('chapters',c,'members','data-num="1"')} value="${c.members==null?'':c.members}"></td>
+  <td><input class="in num" type="number" min="0" ${ed('chapters',c,'certified','data-num="1"')} value="${c.certified==null?'':c.certified}"></td>
+  <td>${sel(D.lists.tiers,c.tier,ed('chapters',c,'tier'),'—')}</td><td id="cs-${c.id}">${badge(chStatus(c))}</td></tr>`).join(''):'<tr><td colspan="11" class="empty">No chapters match these filters.</td></tr>'}
+AFTER.chapters=c=>{const e=$('#cs-'+c.id);if(e)e.innerHTML=badge(chStatus(c))};
+R.chapters=()=>{const P=$('#p-chapters');P.querySelector('.cp')?.remove();
+  const L=D.lists,o=(a)=>a.map(x=>[x,x]);
+  const opt=(a,v,b)=>`<option value="">${b}</option>`+a.map(x=>`<option value="${esc(x[0])}"${String(x[0])===String(v)?' selected':''}>${esc(x[1])}</option>`).join('');
+  const ecos=[...new Set(S.chapters.map(c=>c.ecosystem))].sort(),types=[...new Set(S.chapters.map(c=>c.type))].sort();
+  P.insertAdjacentHTML('beforeend',`<div class="cp"><p class="lead">Master list of technology chapters. Name a primary and secondary lead to mark a chapter Staffed. Yellow cells are yours to fill; changes save in this browser.</p>
+  <div class="tools"><input class="in grow" id="f-q" placeholder="Search chapter, focus or lead" value="${esc(CF.q)}" aria-label="Search">
+  <select id="f-comm" aria-label="Community">${opt(S.communities.map(c=>[c.id,c.name]),CF.comm,'All communities')}</select>
+  <select id="f-eco" aria-label="Ecosystem">${opt(o(ecos),CF.eco,'All ecosystems')}</select>
+  <select id="f-type" aria-label="Type">${opt(o(types),CF.type,'All types')}</select>
+  <select id="f-status" aria-label="Lead status">${opt(o(['Staffed','Partial','Open']),CF.status,'Any lead status')}</select>
+  <select id="f-tier" aria-label="Tier">${opt(o(L.tiers),CF.tier,'Any tier')}</select>
+  <button class="btn" id="f-clear">Clear</button><span class="sub" id="ch-count"></span><span style="flex:1"></span>
+  <button class="btn" id="ch-add">Add chapter</button><button class="btn" id="ch-csv">Copy as CSV</button></div>
+  <div class="twrap"><table><thead><tr><th>#</th><th>Chapter</th><th>Key focus</th><th>Ecosystem</th><th>Type</th><th>Primary lead</th><th>Secondary lead</th><th>Members</th><th>Certified</th><th>Tier</th><th>Lead status</th></tr></thead><tbody id="ch-body"></tbody></table></div></div>`);
+  chapRows();
+  const upd=()=>{CF={q:$('#f-q').value,comm:$('#f-comm').value,eco:$('#f-eco').value,type:$('#f-type').value,status:$('#f-status').value,tier:$('#f-tier').value};chapRows()};
+  ['f-q','f-comm','f-eco','f-type','f-status','f-tier'].forEach(id=>$('#'+id).addEventListener('input',upd));
+  $('#f-clear').onclick=()=>{CF={q:'',comm:'',eco:'',type:'',status:'',tier:''};R.chapters()};
+  $('#ch-csv').onclick=()=>showText('Chapters as CSV (current filter)',csv(chapFiltered(),chapCols),'Paste into Excel or Sheets.');
+  $('#ch-add').onclick=()=>formModal('Add a chapter',[{k:'chapter',l:'Chapter name'},{k:'comm',l:'Community',opts:S.communities.map(c=>[c.id,c.name])},{k:'focus',l:'Key focus area'},{k:'eco',l:'Ecosystem',opts:D.lists.ecosystems.map(x=>[x,x])},{k:'type',l:'Type',opts:D.lists.types.map(x=>[x,x])}],o=>{
+    if(!o.chapter)return false;S.chapters.push({id:Math.max(0,...S.chapters.map(c=>c.id))+1,community_id:+o.comm,chapter:o.chapter,focus:o.focus,ecosystem:o.eco,type:o.type,primary_id:'',primary_name:'',secondary_id:'',secondary_name:'',members:null,certified:null,tier:'',proposed:true});save();R.chapters()})};
+
+/* ================= ROADMAP ================= */
+let RF={area:'',status:'',q:''};
+const roadCols=[['ID','id'],['Key area',a=>a.area_no+'. '+a.area],['Initiative',a=>a.init_no+' '+a.initiative],['Chapter lead activity','activity'],['Core competency activity','core'],['Owner','owner'],['Start','start'],['End','end'],['Status','status'],['Deliverable','deliverable'],['Source','source']];
+function roadRows(){const now=new Date(),inYear=now.getFullYear()===+S.plan_year,cm=inYear?now.getMonth():-1;
+  const rows=S.activities.filter(a=>(!RF.area||a.area_no==RF.area)&&(!RF.status||a.status===RF.status)&&(!RF.q||(a.activity+a.owner+a.initiative).toLowerCase().includes(RF.q.toLowerCase()))).sort((a,b)=>a.area_no-b.area_no||0);
+  let html='',last=null;
+  rows.forEach(a=>{if(a.area_no!==last){last=a.area_no;html+=`<tr class="grp"><td colspan="${5+12}">${a.area_no}. ${esc(a.area)}</td></tr>`}
+    const s=MONTHS.indexOf(a.start),e=MONTHS.indexOf(a.end);
+    const late=(+S.plan_year<now.getFullYear()||(inYear&&e<cm))&&a.status!=='Completed'&&e>=0;
+    html+=`<tr data-r="${esc(a.id)}"><td><span class="act" data-det="${esc(a.id)}" title="Show details">${esc(a.id)} ${esc(a.activity)}</span><div class="sub">${esc(a.initiative)}${a.source==='Proposed'?'<span class="tag">Proposed</span>':''}${late?'<span class="badge b-overdue" style="margin-left:6px">Past due</span>':''}</div></td>
+    <td class="own"><input class="in" style="width:155px" ${ed('activities',a,'owner')} value="${esc(a.owner)}"></td>
+    <td class="sel">${sel(MONTHS,a.start,ed('activities',a,'start'))}</td><td class="sel">${sel(MONTHS,a.end,ed('activities',a,'end'))}</td>
+    <td class="sel">${sel(D.lists.status_act,a.status,ed('activities',a,'status'))}</td>`+
+    MONTHS.map((m,i)=>{const on=i>=s&&i<=e&&s>=0&&e>=0;return `<td class="m${i===cm?' cur':''}">${on?`<div class="bar2 s-${slug(a.status)}${i===s?' first':''}${i===e?' last':''}" title="${esc(a.activity)}: ${a.start} to ${a.end} (${a.status})"></div>`:''}</td>`}).join('')+`</tr>
+    <tr class="det" id="det-${esc(a.id)}" hidden><td colspan="17"><b>Deliverable:</b> ${esc(a.deliverable)||'—'} &nbsp;·&nbsp; <b>Core competency activity:</b> ${esc(a.core)||'—'} &nbsp;·&nbsp; <b>Source:</b> ${esc(a.source)}</td></tr>`});
+  $('#rm-body').innerHTML=html||'<tr><td colspan="17" class="empty">No activities match.</td></tr>';$('#rm-count').textContent=`${rows.length} of ${S.activities.length} activities`}
+AFTER.activities=()=>roadRows();
+R.roadmap=()=>{const P=$('#p-roadmap');P.querySelector('.rp')?.remove();
+  const areas=[...new Map(S.activities.map(a=>[a.area_no,a.area])).entries()].sort((a,b)=>a[0]-b[0]);
+  P.insertAdjacentHTML('beforeend',`<div class="rp"><p class="lead">Month-by-month plan for ${S.plan_year}. Change Start, End or Status and the bar redraws. Click an activity to see its deliverable. Owners and months marked Proposed are starting suggestions to confirm.</p>
+  <div class="tools"><input class="in grow" id="r-q" placeholder="Search activity, initiative or owner" value="${esc(RF.q)}" aria-label="Search">
+  <select id="r-area" aria-label="Key area"><option value="">All key areas</option>${areas.map(a=>`<option value="${a[0]}"${RF.area==a[0]?' selected':''}>${a[0]}. ${esc(a[1])}</option>`).join('')}</select>
+  <select id="r-status" aria-label="Status"><option value="">Any status</option>${D.lists.status_act.map(s=>`<option${RF.status===s?' selected':''}>${s}</option>`).join('')}</select>
+  <span class="sub" id="rm-count"></span><span style="flex:1"></span><button class="btn" id="rm-add">Add activity</button><button class="btn" id="rm-csv">Copy as CSV</button></div>
+  <div class="twrap"><table class="gantt"><thead><tr><th style="min-width:380px">Activity</th><th>Owner</th><th>Start</th><th>End</th><th>Status</th>${MONTHS.map(m=>`<th class="m">${m}</th>`).join('')}</tr></thead><tbody id="rm-body"></tbody></table></div>
+  <div class="legend" style="margin-top:12px">${D.lists.status_act.map(s=>`<span><i class="s-${slug(s)}"></i>${s}</span>`).join('')}</div></div>`);
+  roadRows();
+  const u=()=>{RF={q:$('#r-q').value,area:$('#r-area').value,status:$('#r-status').value};roadRows()};['r-q','r-area','r-status'].forEach(i=>$('#'+i).addEventListener('input',u));
+  $('#rm-csv').onclick=()=>showText('Roadmap as CSV',csv(S.activities,roadCols),'Paste into Excel or Sheets.');
+  $('#rm-body').addEventListener('click',e=>{const t=e.target.closest('[data-det]');if(t){const r=document.getElementById('det-'+t.dataset.det);if(r)r.hidden=!r.hidden}});
+  $('#rm-add').onclick=()=>formModal('Add an activity',[{k:'area',l:'Key area',opts:areas.map(a=>[a[0],a[0]+'. '+a[1]])},{k:'initiative',l:'Initiative'},{k:'activity',l:'Activity'},{k:'owner',l:'Owner'},{k:'start',l:'Start month',opts:MONTHS.map(x=>[x,x])},{k:'end',l:'End month',opts:MONTHS.map(x=>[x,x])},{k:'deliverable',l:'Deliverable'}],o=>{
+    if(!o.activity)return false;const an=+o.area;const nm=areas.find(a=>a[0]===an)[1];const n=S.activities.filter(a=>a.area_no===an).length+1;
+    S.activities.push({id:`${an}.x.${n}`,area_no:an,area:nm,init_no:`${an}.x`,initiative:o.initiative||'Added',activity:o.activity,core:'',owner:o.owner,start:o.start,end:o.end,status:'Not Started',deliverable:o.deliverable,source:'Added'});save();R.roadmap()})};
+
+/* ================= ACTIONS ================= */
+let AF='';
+const actCols=[['ID','id'],['Action','action'],['Owner','owner'],['Due','due'],['Priority','priority'],['Status','status'],['Source','source'],['Flag',dueFlag]];
+function actRows(){const rows=S.actions.filter(a=>!AF||(AF==='Open'?a.status!=='Done':a.status===AF)||(AF==='Overdue'&&dueFlag(a)==='Overdue'));
+  const list=AF==='Overdue'?S.actions.filter(a=>dueFlag(a)==='Overdue'):(AF?S.actions.filter(a=>AF==='Open'?a.status!=='Done':a.status===AF):S.actions);
+  $('#ac-body').innerHTML=list.map(a=>`<tr><td>${a.id}</td><td><input class="in" ${ed('actions',a,'action')} value="${esc(a.action)}" style="min-width:320px"></td><td><input class="in" ${ed('actions',a,'owner')} value="${esc(a.owner)}" style="width:140px"></td>
+  <td><input class="in" type="date" ${ed('actions',a,'due')} value="${esc(a.due)}"></td><td>${sel(D.lists.priority,a.priority,ed('actions',a,'priority'))}</td><td>${sel(D.lists.status_action,a.status,ed('actions',a,'status'))}</td>
+  <td>${esc(a.source)}${''}</td><td id="af-${a.id}">${badge(dueFlag(a))}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">Nothing here.</td></tr>'}
+AFTER.actions=(a,el)=>{if(el.dataset.f==='status'||el.dataset.f==='due'){if(AF)actRows();else{const e=$('#af-'+a.id);if(e)e.innerHTML=badge(dueFlag(a))}}};
+R.actions=()=>{const P=$('#p-actions');P.querySelector('.ap')?.remove();
+  const cnt=f=>f==='Overdue'?S.actions.filter(a=>dueFlag(a)==='Overdue').length:f==='Open'?S.actions.filter(a=>a.status!=='Done').length:f===''?S.actions.length:S.actions.filter(a=>a.status===f).length;
+  P.insertAdjacentHTML('beforeend',`<div class="ap"><p class="lead">Immediate actions to get the programme started. The first four come from your original sheet; the rest are suggestions. Owners and dates are proposals to confirm.</p>
+  <div class="tools"><div class="pills" id="ac-pills">${[['','All'],['Open','Open'],['Overdue','Overdue'],['In Progress','In Progress'],['Blocked','Blocked'],['Done','Done']].map(p=>`<button class="pill" data-f="${p[0]}" aria-pressed="${AF===p[0]}">${p[1]} (${cnt(p[0])})</button>`).join('')}</div><span style="flex:1"></span>
+  <button class="btn" id="ac-add">Add action</button><button class="btn" id="ac-csv">Copy as CSV</button></div>
+  <div class="twrap"><table><thead><tr><th>#</th><th>Action</th><th>Owner</th><th>Due</th><th>Priority</th><th>Status</th><th>Source</th><th>Flag</th></tr></thead><tbody id="ac-body"></tbody></table></div></div>`);
+  actRows();
+  $('#ac-pills').onclick=e=>{const b=e.target.closest('.pill');if(b){AF=b.dataset.f;R.actions()}};
+  $('#ac-csv').onclick=()=>showText('Action items as CSV',csv(S.actions,actCols),'Paste into Excel or Sheets.');
+  $('#ac-add').onclick=()=>{S.actions.push({id:Math.max(0,...S.actions.map(a=>a.id))+1,action:'New action',owner:'',due:'',priority:'Medium',status:'Open',source:'Added'});save();AF='';R.actions()}};
+
+/* ================= KPIs ================= */
+const autoK={1:()=>{const n=S.chapters.length;return n?Math.round(S.chapters.filter(c=>chStatus(c)==='Staffed').length/n*100)+'%':'0%'},2:()=>sum(S.chapters.map(c=>+c.members||0)),9:()=>sum(S.chapters.map(c=>+c.certified||0))};
+R.kpis=()=>{const P=$('#p-kpis');P.querySelector('.kp')?.remove();
+  P.insertAdjacentHTML('beforeend',`<div class="kp"><p class="lead">Starter KPIs for approval (Action 3). Targets are proposals; those marked TBD need a baseline first. Actual values for KPIs 1, 2 and 9 are calculated from the Chapters tab.</p>
+  <div class="tools"><span style="flex:1"></span><button class="btn" id="kp-csv">Copy as CSV</button></div>
+  <div class="twrap"><table><thead><tr><th>#</th><th>Focus area</th><th>KPI</th><th>Target (proposed)</th><th>Baseline</th><th>Latest actual</th><th>Frequency</th><th>Owner</th><th>Data source</th></tr></thead><tbody>${S.kpis.map(k=>`<tr><td>${k.id}</td><td>${esc(k.area)}</td><td><b>${esc(k.kpi)}</b><div class="sub">${esc(k.unit)}</div></td><td>${esc(k.target)}</td>
+  <td><input class="in num" style="width:90px" ${ed('kpis',k,'baseline')} value="${esc(k.baseline)}"></td>
+  <td>${autoK[k.id]?`<span class="auto">${autoK[k.id]()}</span><span class="autotag">auto</span>`:`<input class="in num" style="width:90px" ${ed('kpis',k,'actual')} value="${esc(k.actual)}">`}</td>
+  <td>${esc(k.frequency)}</td><td>${esc(k.owner)}</td><td>${esc(k.source)}</td></tr>`).join('')}</tbody></table></div></div>`);
+  $('#kp-csv').onclick=()=>showText('KPIs as CSV',csv(S.kpis,[['ID','id'],['Area','area'],['KPI','kpi'],['Unit','unit'],['Target','target'],['Baseline','baseline'],['Actual',k=>autoK[k.id]?autoK[k.id]():k.actual],['Frequency','frequency'],['Owner','owner'],['Source','source']]),'Paste into Excel or Sheets.')};
+
+/* ================= ACCOUNTS ================= */
+const acctComm=a=>{if(!a.chapter)return'';const c=S.chapters.find(x=>x.chapter.toLowerCase()===String(a.chapter).trim().toLowerCase());return c?comm(c.community_id).name:'No chapter yet'};
+const acCols=[['Portfolio','portfolio'],['Account','account'],['Project ID','project_id'],['Project','project'],['Chapter','chapter'],['Technology as written','tech'],['Community',acctComm],['Resources','resources'],['Location','location'],['Designation','designation'],['POC ID','poc_id'],['POC name','poc_name'],['Note','note']];
+AFTER.accounts=(a,el)=>{if(el.dataset.f==='chapter'){const e=$('#ax-'+a.id);if(e)e.innerHTML=acx(a)}};
+const acx=a=>{const c=acctComm(a);return c==='No chapter yet'?'<span class="nochap">No chapter yet</span>':esc(c)};
+R.accounts=()=>{const P=$('#p-accounts');P.querySelector('.xp')?.remove();
+  P.insertAdjacentHTML('beforeend',`<div class="xp"><p class="lead">Accounts and projects that use each chapter's technology, with a point of contact. Originally BI-only; now open to every chapter.</p>
+  <div class="note">Most of this register is still to be updated. The Toyota rows are from your original sheet. The project name looks cut off, and the AWS QuickSight tool has no chapter yet (see Insights).</div>
+  <div class="tools"><span style="flex:1"></span><button class="btn" id="ac-new">Add row</button><button class="btn" id="ax-csv">Copy as CSV</button></div>
+  <datalist id="chlist">${S.chapters.map(c=>`<option value="${esc(c.chapter)}">`).join('')}</datalist>
+  <div class="twrap"><table><thead><tr><th>Portfolio</th><th>Account</th><th>Project ID</th><th>Project</th><th>Chapter</th><th>Community</th><th>Resources</th><th>Location</th><th>Designation</th><th>POC ID</th><th>POC name</th><th>Note</th><th></th></tr></thead><tbody>${S.accounts.map(a=>`<tr>
+  <td>${inp('accounts',a,'portfolio','','')}</td><td>${inp('accounts',a,'account')}</td><td>${inp('accounts',a,'project_id')}</td><td>${inp('accounts',a,'project')}</td>
+  <td><input class="in" list="chlist" ${ed('accounts',a,'chapter')} value="${esc(a.chapter)}" style="min-width:150px"></td><td id="ax-${a.id}">${acx(a)}</td>
+  <td><input class="in num" type="number" min="0" ${ed('accounts',a,'resources','data-num="1"')} value="${a.resources==null?'':a.resources}"></td><td>${inp('accounts',a,'location')}</td><td>${inp('accounts',a,'designation')}</td><td>${inp('accounts',a,'poc_id')}</td><td>${inp('accounts',a,'poc_name')}</td><td>${inp('accounts',a,'note')}</td>
+  <td><button class="btn sm" data-del="${a.id}" aria-label="Delete row">✕</button></td></tr>`).join('')}</tbody></table></div></div>`);
+  $('#ac-new').onclick=()=>{S.accounts.push({id:Math.max(0,...S.accounts.map(a=>a.id))+1,portfolio:'',account:'',project_id:'',project:'',chapter:'',tech:'',resources:null,location:'',designation:'',poc_id:'',poc_name:'',note:''});save();R.accounts()};
+  $('#ax-csv').onclick=()=>showText('Accounts as CSV',csv(S.accounts,acCols),'Paste into Excel or Sheets.')};
+document.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){S.accounts=S.accounts.filter(a=>String(a.id)!==d.dataset.del);save();R.accounts()}});
+
+/* ================= INSIGHTS ================= */
+let PF='';
+R.insights=()=>{const P=$('#p-insights');P.querySelector('.ip')?.remove();
+  const rv=D.review.filter(x=>!PF||x.p===PF);const has=n=>S.chapters.some(c=>c.chapter===n);
+  P.insertAdjacentHTML('beforeend',`<div class="ip stack"><p class="lead" style="margin:0">What I found in the original workbook, what changed, and chapters worth considering. The new-chapter ideas are candidates only: check them against real account demand before adding.</p>
+  <div class="card"><div class="tools"><h3 style="margin:0 12px 0 0">Review findings</h3><div class="pills" id="pf">${['','High','Medium','Low'].map(p=>`<button class="pill" data-p="${p}" aria-pressed="${PF===p}">${p||'All'}</button>`).join('')}</div></div>
+  ${rv.map(x=>`<div class="find"><div>${badge(x.p)}<div class="sub" style="margin-top:6px">${esc(x.area)}</div></div><div><h4>Found</h4><p>${esc(x.finding)}</p><h4>Change / recommendation</h4><p class="fix">${esc(x.fix)}</p></div></div>`).join('')}</div>
+  <div class="card"><h3>Suggested new chapters</h3><div class="twrap" style="max-height:none"><table><thead><tr><th>Candidate chapter</th><th>Community</th><th>Why</th><th>Evidence</th><th></th></tr></thead><tbody>${D.new_chapters.map((n,i)=>`<tr><td><b>${esc(n.chapter)}</b></td><td>${esc(comm(n.community_id).name)}</td><td>${esc(n.why)}</td><td>${esc(n.evidence)}</td><td><button class="btn sm" data-nc="${i}">${has(n.chapter)?'Added ✓ (undo)':'Add to Chapters'}</button></td></tr>`).join('')}</tbody></table></div></div></div>`);
+  $('#pf').onclick=e=>{const b=e.target.closest('.pill');if(b){PF=b.dataset.p;R.insights()}}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nc]');if(!b)return;const n=D.new_chapters[+b.dataset.nc];const i=S.chapters.findIndex(c=>c.chapter===n.chapter);
+  if(i>=0&&S.chapters[i].proposed)S.chapters.splice(i,1);else if(i<0)S.chapters.push({id:Math.max(0,...S.chapters.map(c=>c.id))+1,community_id:n.community_id,chapter:n.chapter,focus:n.why,ecosystem:'Unassigned',type:'Unassigned',primary_id:'',primary_name:'',secondary_id:'',secondary_name:'',members:null,certified:null,tier:'',proposed:true});
+  save();R.insights()});
+
+/* ================= GUIDE ================= */
+R.guide=()=>{const P=$('#p-guide');P.querySelector('.gp')?.remove();
+  const tabs=[['overview','Live totals, staffing by community, roadmap load and next actions. Nothing to type.'],['communities','The 8 communities, their captains and chapter staffing.'],['chapters','Master list of technology chapters with primary and secondary leads, members, certifications and tier.'],['roadmap','Month-by-month plan with owner, status and a bar for each activity.'],['actions','Immediate actions with owner, due date and an overdue flag.'],['kpis','Starter KPIs, proposed targets, baseline and actuals.'],['accounts','Accounts and projects per technology, with a point of contact.'],['insights','Review of the original workbook and candidate new chapters.']];
+  P.insertAdjacentHTML('beforeend',`<div class="gp"><p class="lead">This page replaces the Excel workbook. Same content, plus a dashboard, KPIs, owners and a roadmap that draws itself.</p><div class="gcols">
+  <div class="card"><h3>Plan basics</h3><div class="pocs"><span class="sub">Plan year</span><input class="in" id="g-year" type="number" min="2024" max="2040" value="${S.plan_year}" style="width:90px">
+  ${D.pocs.map(p=>`<span class="sub">${esc(p.role)}</span><span>${esc(p.name)}</span>`).join('')}</div></div>
+  <div class="card"><h3>Where things are</h3><dl class="gtab">${tabs.map(t=>`<dt><button data-go="${t[0]}">${t[0][0].toUpperCase()+t[0].slice(1)}</button></dt><dd>${t[1]}</dd>`).join('')}</dl></div>
+  <div class="card"><h3>Roles</h3><dl class="gtab">${D.roles.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></div>
+  ${D.glossary.length?`<div class="card"><h3>Glossary</h3><dl class="gtab">${D.glossary.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl></div>`:''}
+  <div class="card"><h3>Saving and sharing</h3><p>Edits save in <b>this browser only</b>. They do not reach other people or other devices. To share a snapshot, copy the data as JSON and send it, or use each tab's Copy as CSV to paste into Excel.</p>
+  <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="g-exp">Export all (JSON)</button><button class="btn" id="g-imp">Import JSON</button><button class="btn" id="g-reset">Reset to original</button></p></div></div></div>`);
+  $('#g-year').addEventListener('change',e=>{S.plan_year=+e.target.value||D.plan_year;save();head()});
+  $('#g-exp').onclick=()=>showText('All data (JSON)',JSON.stringify(S,null,1),'Copy and store this to back up or share your edits.');
+  $('#g-imp').onclick=()=>modal('Import JSON','<p class="sub">Paste JSON that was exported from this page. It replaces your current data.</p><textarea id="imp"></textarea>',[{t:'Cancel',fn:closeModal},{t:'Import',pri:1,fn:()=>{try{const s=JSON.parse($('#imp').value);if(!s||s.v!==2||!s.chapters)throw 0;S=s;save();closeModal();head();R.guide()}catch(e){$('#imp').style.borderColor='var(--red)'}}}]);
+  $('#g-reset').onclick=()=>modal('Reset to original?','<p>This discards all your edits in this browser and restores the original content.</p>',[{t:'Cancel',fn:closeModal},{t:'Reset',pri:1,fn:()=>{S=fresh();S.accounts.forEach((a,i)=>a.id=i+1);save();closeModal();head();R.guide()}}])};
+
+function head(){$('#subtitle').textContent=`Data & AI practice · plan year ${S.plan_year} · ${D.pocs.map(p=>p.role+': '+p.name).join(' · ')}`}
+head();
+show(R[location.hash.slice(1)]?location.hash.slice(1):'overview',false);
+flash(load()?'Loaded your saved edits':'Original content');
+</script>
+</body>
+</html>
